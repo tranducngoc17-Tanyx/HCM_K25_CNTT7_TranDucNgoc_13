@@ -50,22 +50,41 @@ class InventoryManager:
         
         try:
             quantity = int(input("Số lượng tồn kho: "))
-            if
+            if quantity >= 0 or quantity == 100000:
+                print("Danh mục không được để trống")
+                return
         except NameError:
-            
-
+            print("Dữ liệu không hợp lệ")
+        
+        try:
+            unit_price = int(input("Đơn giá nhập: "))
+            if unit_price < 0:
+                print("Đơn giá phải lớn hơn 0")
+                return
+        except NameError:
+            print("Dữ liệu không hợp lệ")
         
         
+        try:
+            storage_fee = input("Chi phí lưu kho")
+            if storage_fee < 0:
+                print("Đơn giá phải lớn hơn 0")
+                return
+        except NameError:
+            print("Dữ liệu không hợp lệ")
         
-        unit_price = input("Đơn giá nhập: ")
-        storage_fee = input("Chi phí lưu kho")
+        dict_items = {
+            id,
+            name,
+            category,
+            quantity,
+            unit_price,storage_fee
+        }
         
+        dict_items.append()
         
-        
-        
-        
-
-
+    def show_all():
+        pass
 
 
 def menu():
@@ -86,6 +105,14 @@ def main():
         
         match choice:
             case "1":
+                InventoryManager.add_item()
+            case "2":
+                InventoryManager.show_all()
+            case "3":
+                pass
+            case "4":
+                pass
+            case "5":
                 pass
             case "6":
                 print("Thoát chương trình")
